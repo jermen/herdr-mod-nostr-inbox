@@ -135,7 +135,7 @@ def install_files(app):
 
 
 def check(checker, folder):
-    done = subprocess.run([checker, 'check', str(folder)], capture_output=True, text=True)
+    done = subprocess.run([checker, 'check', str(folder)], capture_output=True, text=True, encoding='utf-8', errors='replace')
     if done.returncode:
         raise ValueError(f'herdr-app check failed for {folder}:\n{(done.stdout + done.stderr).strip()}')
 
@@ -180,7 +180,7 @@ def edit_layout(app, name, change):
         with backup.open('xb') as f:
             f.write(before)
         shutil.copymode(path, backup)
-        with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as f:
+        with tempfile.NamedTemporaryFile('w', encoding='utf-8', newline='\n', dir=path.parent, delete=False) as f:
             try:
                 json.dump(layout, f, ensure_ascii=False, indent=2)
                 f.write('\n')
@@ -222,7 +222,7 @@ def upgrade(app, checker, no_check=False):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument('--version', action='version', version=f'{PROJECT} {(ROOT/"VERSION").read_text().strip()}')
+    p.add_argument('--version', action='version', version=f'{PROJECT} {(ROOT/"VERSION").read_text(encoding="utf-8").strip()}')
     actions = p.add_subparsers(dest='action', required=True)
     layout = {'help': 'personal layout to edit (default: the one the running window shows)'}
     a = actions.add_parser('install', help='Copy the mod and put its block below Agents in a personal layout')

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 (2026-12-19)
+
+- **Every file is read and written as UTF-8.** Python on Windows otherwise uses the system code page (cp1250 on Czech Windows), while Herdr reads mods and layouts as UTF-8. The installer's version, `herdr-app check`'s output and the layout it rewrites went through the code page, so a layout with characters outside ASCII would have come out unreadable (Herdr's own layout has none). A test checks that every text read and write in the release names UTF-8.
+- **`install.ps1` installs on Windows** in one line of PowerShell: `irm https://raw.githubusercontent.com/jermen/herdr-mod-nostr-inbox/main/install.ps1 | iex`. It downloads the latest release and runs `install`, or `upgrade` once installed. When the window shows one of Herdr's own layouts, it uses the personal layout `personal` (or `$env:HERDR_LAYOUT`), cloned from Herdr's layout if there is none yet.
+- The block is unchanged from 1.3.0.
+
 ## 1.3.0 (2026-12-07)
 
 - **Lined up with the Agents block.** A row's icon now has the Agents rows' 16 px column and gap, so senders' names start where agent names do; the title's buttons end where the Agents sort button does, and **Mark all as read** comes and goes on the left of them, so the others no longer move.

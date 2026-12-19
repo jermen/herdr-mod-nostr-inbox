@@ -37,6 +37,14 @@ curl -fLO https://github.com/jermen/herdr-mod-nostr-inbox/releases/latest/downlo
 python3 herdr-mod-nostr-inbox.pyz install
 ```
 
+**On Windows**, install it in PowerShell with Herdr App open and Python 3.9+ (`winget install Python.Python.3.13`, for instance):
+
+```powershell
+irm https://raw.githubusercontent.com/jermen/herdr-mod-nostr-inbox/main/install.ps1 | iex
+```
+
+[`install.ps1`](install.ps1) downloads the latest release and runs `install`, or `upgrade` once the block is installed: run it again to upgrade. When the window shows one of Herdr's own layouts, it installs into the personal layout `personal` (`$env:HERDR_LAYOUT` names another), cloned from Herdr's layout if there is none yet.
+
 To upgrade, download it again and run `python3 herdr-mod-nostr-inbox.pyz` with no action. Every [release](https://github.com/jermen/herdr-mod-nostr-inbox/releases) has that file, the same file with the version in its name, and a `.deb`. GitHub Actions tests and builds them on every push (`.github/workflows/build.yml`) and publishes a release when `VERSION` on `main` has none yet.
 
 A release comes as two packages with the same files. `python3 build.py` writes both to `dist/`:
